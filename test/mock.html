@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; height: 400px; background: #000; color: #b3b3b3; font: 12px Helvetica, sans-serif; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+  footer div { display: flex; align-items: center; gap: 8px; }
+  footer > div > button, footer div div > button:not(.spc-button) { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #333; color: #fff; }
+  [data-testid="progress-bar"] { width: 260px; height: 12px; }
+  [data-testid="progress-bar"] i { display: block; height: 4px; margin-top: 4px; position: relative; background: #4d4d4d; }
+</style>
+<footer>
+  <div data-testid="now-playing-widget" aria-label="Now playing: One by Someone">One</div>
+  <div>
+    <div><button data-testid="control-button-shuffle">S</button><button data-testid="control-button-skip-back">⏮</button></div>
+    <button data-testid="control-button-playpause">▶</button>
+    <div><button data-testid="control-button-skip-forward">⏭</button><button data-testid="control-button-repeat">R</button></div>
+    <span data-testid="playback-position">0:01</span>
+    <div data-testid="playback-progressbar"><div data-testid="progress-bar"><i></i></div></div>
+    <span data-testid="playback-duration">0:10</span>
+  </div>
+  <div><button data-testid="lyrics-button">🎤</button><button data-testid="control-button-queue">Q</button></div>
+</footer>

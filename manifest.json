@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Spotify Practice Controls",
+  "version": "0.1.0",
+  "description": "Playback speed, pitch preservation and A-B looping for the Spotify Web Player.",
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "spotify-practice-controls@m4dd0c", "strict_min_version": "128.0" }
+  }
+}

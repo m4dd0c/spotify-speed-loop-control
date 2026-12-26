@@ -1,0 +1,161 @@
+.spc-group { display: contents; }
+.spc-spacer { flex: none; width: 32px; }
+
+.spc-button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b3b3b3;
+  cursor: pointer;
+}
+.spc-button:hover { color: #fff; transform: scale(1.04); }
+.spc-button:disabled { opacity: 0.3; cursor: not-allowed; transform: none; color: #b3b3b3; }
+.spc-button:focus-visible { outline: 2px solid #fff; border-radius: 4px; }
+.spc-button.spc-on { color: #1ed760; }
+.spc-button.spc-on::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#spc-menu {
+  position: fixed;
+  z-index: 9999;
+  width: 272px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #282828;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.3), 0 6px 8px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-family: var(--encore-body-font-stack, SpotifyMixUI, CircularSp, Helvetica, Arial, sans-serif);
+  font-size: 0.875rem;
+}
+#spc-menu[hidden] { display: none; }
+#spc-menu .spc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+#spc-menu output { color: #b3b3b3; font-variant-numeric: tabular-nums; }
+#spc-menu button { border: 0; background: transparent; color: #b3b3b3; font: inherit; cursor: pointer; }
+#spc-menu button:hover:not(:disabled) { color: #fff; }
+#spc-menu button:disabled { opacity: 0.3; cursor: default; }
+#spc-menu .spc-step { width: 24px; height: 24px; padding: 0; font-size: 1.125rem; }
+#spc-speed { flex: 1; min-width: 0; height: 4px; accent-color: #1ed760; cursor: pointer; }
+#spc-menu .spc-presets { display: flex; gap: 4px; margin: 4px 0 12px; }
+#spc-menu .spc-chip {
+  flex: 1;
+  padding: 4px 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 0.75rem;
+}
+#spc-menu .spc-chip:hover { background: rgba(255, 255, 255, 0.15); }
+/* The second selector outranks the generic button hover, which would turn the text white. */
+#spc-menu .spc-chip[aria-pressed="true"],
+#spc-menu .spc-chip[aria-pressed="true"]:hover:not(:disabled) { background: #fff; color: #000; }
+#spc-menu label.spc-row, #spc-menu .spc-section { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; }
+.spc-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: #535353;
+  cursor: pointer;
+}
+.spc-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.spc-switch:checked { background: #1ed760; }
+.spc-switch:checked::after { transform: translateX(16px); }
+#spc-menu .spc-section { position: relative; margin-top: 8px; cursor: default; }
+#spc-menu .spc-title { display: flex; align-items: center; gap: 6px; }
+#spc-menu #spc-info {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 11px/14px Georgia, serif;
+}
+#spc-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: none;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #3e3e3e;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.spc-title:has(#spc-info:is(:hover, :focus-visible, [aria-expanded="true"])) ~ #spc-tip { display: block; }
+#spc-ramp[hidden], #spc-hint[hidden] { display: none; }
+.spc-switch:disabled { opacity: 0.3; cursor: not-allowed; }
+#spc-ramp .spc-presets { margin-bottom: 4px; }
+#spc-menu .spc-caption { margin: 8px 0 0; color: #b3b3b3; font-size: 0.75rem; }
+
+/* A-B markers on the progress bar: grey with only A set, orange once looping. */
+.spc-timeline {
+  --spc-mark: #b3b3b3;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.spc-timeline.spc-looping { --spc-mark: #ffa42b; }
+.spc-timeline [hidden] { display: none; }
+.spc-range {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--spc-mark);
+  opacity: 0.75;
+}
+.spc-flag {
+  position: absolute;
+  bottom: calc(50% + 6px);
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--spc-mark);
+  color: #000;
+  font: 700 10px/14px var(--encore-body-font-stack, Helvetica, Arial, sans-serif);
+  white-space: nowrap;
+}
+.spc-flag::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 2px;
+  height: 8px;
+  background: var(--spc-mark);
+}
+/* A hangs left of its point and B right, so a short loop never overlaps them. */
+.spc-flag-a { transform: translateX(-100%); border-bottom-right-radius: 0; }
+.spc-flag-a::after { right: 0; }
+.spc-flag-b { border-bottom-left-radius: 0; }
+.spc-flag-b::after { left: 0; }
